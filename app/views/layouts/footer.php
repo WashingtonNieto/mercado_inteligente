@@ -1,6 +1,6 @@
 </main>
 
-<!-- Barra de Navegación Inferior Exclusiva Móvil (Acceso rápido con pulgar en góndola) -->
+<?php if (!empty($_SESSION['user_id'])): ?>
 <nav class="navbar fixed-bottom bg-white border-top shadow-lg d-lg-none py-1">
     <div class="container-fluid justify-content-around text-center">
         <a href="<?= BASE_URL ?>/home/index" class="nav-link text-success small fw-semibold">
@@ -17,10 +17,11 @@
         </a>
     </div>
 </nav>
+<?php endif; ?>
 
 <footer class="bg-white border-top py-3 mt-auto d-none d-lg-block">
     <div class="container text-center text-muted small">
-        <?= APP_NAME ?> &bull; Arquitectura MVC PHP 8+ &amp; PWA Multiplataforma &bull; Versión <?= APP_VERSION ?>
+        <?= APP_NAME ?> &bull; Arquitectura MVC PHP 8+ &amp; PWA Multiplataforma
     </div>
 </footer>
 
@@ -28,5 +29,21 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>const BASE_URL = "<?= BASE_URL ?>";</script>
 <script src="<?= BASE_URL ?>/js/app.js"></script>
+
+<?php if (!empty($flash)): ?>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    Swal.fire({
+        icon: <?= json_encode($flash['type']) ?>,
+        title: <?= json_encode($flash['message']) ?>,
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 3500,
+        timerProgressBar: true
+    });
+});
+</script>
+<?php endif; ?>
 </body>
 </html>
