@@ -1,0 +1,13 @@
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (max-width: 991.98px) {
+    main.container {
+        padding-bottom: 4.5rem !important;
+    }
+}
+
+.card {
+    border-radius: 0.85rem;
+}
