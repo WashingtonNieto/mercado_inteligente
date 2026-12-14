@@ -104,4 +104,33 @@ class UserModel
         $stmt = $this->db->prepare("UPDATE usuarios SET ultimo_acceso = NOW() WHERE id_usuario = :id");
         $stmt->execute([':id' => $idUsuario]);
     }
+
+
+
+    public function getMembersByHogar(int $idHogar): array
+    {
+        $stmt = $this->db->prepare(
+            "SELECT id_usuario, nombre, email, rol, activo, ultimo_acceso, created_at
+             FROM usuarios
+             WHERE id_hogar = :id_hogar
+             ORDER BY rol ASC, nombre ASC"
+        );
+        $stmt->execute([':id_hogar' => $idHogar]);
+        return $stmt->fetchAll();
+    }
+
+    public function updateMemberRoleAndStatus(int $idUsuario, int $idHogar, string $rol, int $activo): bool
+    {
+        $stmt = $this->db->prepare(
+            "UPDATE usuarios SET rol = :rol, activo = :activo
+             WHERE id_usuario = :id AND id_hogar = :id_hogar"
+        );
+        return $stmt->execute([
+            ':rol'      => $rol === 'admin' ? 'admin' : 'miembro',
+            ':activo'   => $activo ? 1 : 0,
+            ':id'       => $idUsuario,
+            ':id_hogar' => $idHogar
+        ]);
+    }
+
 }
