@@ -57,5 +57,45 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 <?php endif; ?>
+
+<!-- Botón flotante para instalar la PWA en Android / iOS / Escritorio -->
+<div id="pwaInstallBanner" class="position-fixed bottom-0 end-0 m-3 d-none" style="z-index: 1050;">
+    <button type="button" id="btnInstalarPwa" class="btn btn-dark shadow-lg rounded-pill px-3 py-2 fw-semibold">
+        <i class="bi bi-download text-warning me-1"></i> Instalar MercadoApp
+    </button>
+</div>
+
+<script>
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('<?= BASE_URL ?>/sw.js').catch(err => {
+            console.warn('SW registro:', err);
+        });
+    });
+}
+
+let deferredPrompt = null;
+const installBanner = document.getElementById('pwaInstallBanner');
+const btnInstall = document.getElementById('btnInstalarPwa');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBanner) installBanner.classList.remove('d-none');
+});
+
+if (btnInstall) {
+    btnInstall.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted' && installBanner) {
+            installBanner.classList.add('d-none');
+        }
+        deferredPrompt = null;
+    });
+}
+</script>
+
 </body>
 </html>

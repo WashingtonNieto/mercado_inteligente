@@ -24,3 +24,7 @@ $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
 $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME']));
 $baseUrl = rtrim($protocolo . $host . $scriptDir, '/');
 define('BASE_URL', $baseUrl);
+
+// API Key opcional de Google Gemini para lectura inteligente de tirillas POS (dejar '' para usar OCR local)
+define('GEMINI_API_KEY', '');
+define('GEMINI_MODEL', 'gemini-2.5-flash');

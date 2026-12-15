@@ -58,6 +58,11 @@
                         </a>
                     </li>                    
 
+                    <li class="nav-item">
+                        <a class="nav-link" href="<?= BASE_URL ?>/tirilla/index"><i class="bi bi-receipt me-1"></i>Escanear Tirilla</a>
+                    </li>
+
+
                     <?php if (($_SESSION['user_rol'] ?? '') === 'admin'): ?>
                         <li class="nav-item">
                             <a class="nav-link" href="<?= BASE_URL ?>/usuario/index"><i class="bi bi-people me-1"></i>Miembros Hogar</a>

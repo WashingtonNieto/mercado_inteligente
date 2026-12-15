@@ -1,24 +1,47 @@
 {
-  "name": "MercApp Smart - Precios e Inventario",
-  "short_name": "MercApp",
-  "description": "Comparador de precios en supermercado, escáner de tirillas e inventario del hogar.",
-  "start_url": "./index.php",
+  "name": "Mercado Inteligente — Ahorro y Despensa del Hogar",
+  "short_name": "MercadoApp",
+  "description": "Control de precios por supermercado, escáner de góndola, tirillas POS e inventario doméstico.",
+  "start_url": "/mercado_inteligente/public/home/index",
+  "scope": "/mercado_inteligente/public/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#f8f9fa",
   "theme_color": "#198754",
-  "orientation": "portrait-primary",
+  "lang": "es-CO",
+  "categories": ["finance", "shopping", "utilities"],
   "icons": [
     {
-      "src": "./icons/icon-192.png",
+      "src": "/mercado_inteligente/public/assets/icons/icon-192.svg",
       "sizes": "192x192",
-      "type": "image/png",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
     },
     {
-      "src": "./icons/icon-512.png",
+      "src": "/mercado_inteligente/public/assets/icons/icon-512.svg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Modo Góndola (Escáner)",
+      "short_name": "Góndola",
+      "url": "/mercado_inteligente/public/gondola/index",
+      "icons": [{ "src": "/mercado_inteligente/public/assets/icons/icon-192.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Lista de Mercado",
+      "short_name": "Lista",
+      "url": "/mercado_inteligente/public/inventario/listaCompras",
+      "icons": [{ "src": "/mercado_inteligente/public/assets/icons/icon-192.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Registrar Compra",
+      "short_name": "Comprar",
+      "url": "/mercado_inteligente/public/compra/crear",
+      "icons": [{ "src": "/mercado_inteligente/public/assets/icons/icon-192.svg", "sizes": "192x192" }]
     }
   ]
 }
