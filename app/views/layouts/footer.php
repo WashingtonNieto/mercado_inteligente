@@ -15,6 +15,13 @@
         <a href="#" class="nav-link text-secondary small disabled">
             <i class="bi bi-receipt fs-5 d-block"></i>Compras
         </a>
+        <a href="<?= BASE_URL ?>/inventario/index" class="nav-link text-dark small">
+            <i class="bi bi-box-seam fs-5 d-block"></i>Despensa
+        </a>
+        <a href="<?= BASE_URL ?>/compra/index" class="nav-link text-dark small">
+            <i class="bi bi-receipt fs-5 d-block"></i>Compras
+        </a>        
+
     </div>
 </nav>
 <?php endif; ?>

@@ -42,6 +42,13 @@
                     <li class="nav-item">
                         <a class="nav-link" href="<?= BASE_URL ?>/categoria/index"><i class="bi bi-tags me-1"></i>Categorías</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="<?= BASE_URL ?>/inventario/index"><i class="bi bi-box-seam me-1"></i>Despensa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="<?= BASE_URL ?>/compra/index"><i class="bi bi-receipt-cutoff me-1"></i>Compras</a>
+                    </li>                    
+
                     <?php if (($_SESSION['user_rol'] ?? '') === 'admin'): ?>
                         <li class="nav-item">
                             <a class="nav-link" href="<?= BASE_URL ?>/usuario/index"><i class="bi bi-people me-1"></i>Miembros Hogar</a>
@@ -83,4 +90,3 @@
 </nav>
 
 <main class="container my-4 flex-grow-1 pb-5">
-    
