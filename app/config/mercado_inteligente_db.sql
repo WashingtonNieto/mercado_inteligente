@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 15, 2026 at 04:46 AM
+-- Generation Time: Dec 15, 2026 at 06:33 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -237,14 +237,14 @@ INSERT INTO `productos` (`id_producto`, `id_hogar`, `id_categoria`, `nombre_esta
 (4, 1, 2, 'Huevos AA Cubeta x30', 'Kikes', '7707234120015', 'u', 30.00, 1, 'uploads/productos/default.png', 1, '2026-12-14 22:17:18', '2026-12-14 22:17:18'),
 (5, 1, 5, 'Detergente Líquido 2000ml', 'Fab', '7702006123450', 'ml', 2000.00, 0, 'uploads/productos/default.png', 1, '2026-12-14 22:17:18', '2026-12-14 22:17:18'),
 (6, 2, 1, 'Aceite Vegetal 900ml', 'Oleocali', NULL, 'ml', 900.00, 0, 'uploads/productos/prod_6b2070f897b858.51648799.jpg', 1, '2026-12-14 22:43:04', '2026-12-14 23:01:21'),
-(7, 2, 1, 'Café Tostado y Molido', 'Monumental', NULL, 'g', 500.00, 0, 'uploads/productos/prod_6b2074a7efb070.20651056.webp', 1, '2026-12-14 22:58:47', '2026-12-14 22:58:47'),
+(7, 2, 1, 'Café Tostado y Molido', 'Monumental', '7704269109285', 'g', 500.00, 0, 'uploads/productos/prod_6b2074a7efb070.20651056.webp', 1, '2026-12-14 22:58:47', '2026-12-15 16:08:13'),
 (8, 2, 4, 'Perejil x paquete', 'Genérica', NULL, 'u', 1.00, 0, 'uploads/productos/prod_6b209ddf962e78.60674404.jpg', 1, '2026-12-15 01:54:39', '2026-12-15 01:54:39'),
 (9, 2, 4, 'Zanahorias Pqt x 1000', 'Genérica', NULL, 'g', 1000.00, 0, 'uploads/productos/prod_6b209e3c645955.68486122.jpg', 1, '2026-12-15 01:56:12', '2026-12-15 01:56:12'),
 (10, 2, 4, 'Lechuga tropical', 'Genérica', NULL, 'u', 1.00, 0, 'uploads/productos/prod_6b209e847b2f83.12673902.jpg', 1, '2026-12-15 01:57:24', '2026-12-15 01:57:24'),
 (11, 2, 5, 'Tostadas Mantequilla', 'Ama Pan', NULL, 'u', 1.00, 0, 'uploads/productos/prod_6b209eda1eabb2.40882343.jpg', 1, '2026-12-15 01:58:50', '2026-12-15 01:58:50'),
 (12, 2, 1, 'Bocadillo Guayaba', 'Genérica', NULL, 'u', 1.00, 0, 'uploads/productos/prod_6b209f52080310.70069184.jpg', 1, '2026-12-15 02:00:50', '2026-12-15 02:00:50'),
 (13, 2, 1, 'Canela astilla', 'Genérica', NULL, 'u', 1.00, 0, 'uploads/productos/prod_6b20a00cf188c2.05624919.jpg', 1, '2026-12-15 02:03:56', '2026-12-15 02:03:56'),
-(14, 2, 1, 'Chocolate', 'SOL', NULL, 'g', 1000.00, 0, 'uploads/productos/prod_6b20a0510704c3.35615486.jpg', 1, '2026-12-15 02:05:05', '2026-12-15 02:05:05'),
+(14, 2, 1, 'Chocolate', 'SOL', '7702007084535', 'g', 1000.00, 0, 'uploads/productos/prod_6b20a0510704c3.35615486.jpg', 1, '2026-12-15 02:05:05', '2026-12-15 16:10:35'),
 (15, 2, 1, 'Comida humeda gatos Felix Surtido x 4', 'Felix', NULL, 'u', 4.00, 0, 'uploads/productos/prod_6b20a14f05e746.93685254.webp', 1, '2026-12-15 02:07:30', '2026-12-15 02:09:19'),
 (16, 2, 1, 'Infusión Digestiva', 'Genérica', NULL, 'u', 1.00, 0, 'uploads/productos/prod_6b20a194ac9160.03932819.jpg', 1, '2026-12-15 02:10:28', '2026-12-15 02:10:28'),
 (17, 2, 1, 'Mayonesa', 'Bassi', NULL, 'g', 200.00, 0, 'uploads/productos/prod_6b20a1d77c2b89.79409594.jpg', 1, '2026-12-15 02:11:35', '2026-12-15 02:25:41'),
@@ -316,6 +316,22 @@ INSERT INTO `producto_alias` (`id_alias`, `id_producto`, `id_tienda`, `texto_tir
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `producto_alias_tirilla`
+--
+
+CREATE TABLE `producto_alias_tirilla` (
+  `id_alias` int(10) UNSIGNED NOT NULL,
+  `id_hogar` int(10) UNSIGNED NOT NULL,
+  `id_tienda` int(10) UNSIGNED DEFAULT NULL,
+  `id_producto` int(10) UNSIGNED NOT NULL,
+  `texto_tirilla` varchar(180) NOT NULL,
+  `usos` int(10) UNSIGNED NOT NULL DEFAULT 1,
+  `actualizado_en` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `tiendas`
 --
 
@@ -368,7 +384,7 @@ CREATE TABLE `usuarios` (
 
 INSERT INTO `usuarios` (`id_usuario`, `id_hogar`, `nombre`, `email`, `password_hash`, `rol`, `activo`, `ultimo_acceso`, `created_at`, `updated_at`) VALUES
 (1, 1, 'Administrador Hogar', 'admin@mercado.local', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin', 1, NULL, '2026-12-14 22:17:18', '2026-12-14 22:17:18'),
-(2, 2, 'Washington Nieto', 'washington79289@gmail.com', '$2y$10$yKiygRc/VLxWhfliRSrYsOcR/LhC/HSFHN5ZmidFZL0qVKXpmlLmq', 'admin', 1, '2026-12-14 17:21:27', '2026-12-14 22:17:24', '2026-12-14 22:21:27');
+(2, 2, 'Washington Nieto', 'washington79289@gmail.com', '$2y$10$yKiygRc/VLxWhfliRSrYsOcR/LhC/HSFHN5ZmidFZL0qVKXpmlLmq', 'admin', 1, '2026-12-15 10:00:30', '2026-12-14 22:17:24', '2026-12-15 15:00:30');
 
 -- --------------------------------------------------------
 
@@ -492,6 +508,15 @@ ALTER TABLE `producto_alias`
   ADD KEY `idx_texto_tirilla` (`texto_tirilla`);
 
 --
+-- Indexes for table `producto_alias_tirilla`
+--
+ALTER TABLE `producto_alias_tirilla`
+  ADD PRIMARY KEY (`id_alias`),
+  ADD UNIQUE KEY `uk_pat_hogar_tienda_texto` (`id_hogar`,`id_tienda`,`texto_tirilla`),
+  ADD KEY `fk_pat_tienda` (`id_tienda`),
+  ADD KEY `fk_pat_producto` (`id_producto`);
+
+--
 -- Indexes for table `tiendas`
 --
 ALTER TABLE `tiendas`
@@ -553,6 +578,12 @@ ALTER TABLE `producto_alias`
   MODIFY `id_alias` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
 
 --
+-- AUTO_INCREMENT for table `producto_alias_tirilla`
+--
+ALTER TABLE `producto_alias_tirilla`
+  MODIFY `id_alias` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `tiendas`
 --
 ALTER TABLE `tiendas`
@@ -603,6 +634,14 @@ ALTER TABLE `productos`
 ALTER TABLE `producto_alias`
   ADD CONSTRAINT `fk_alias_producto` FOREIGN KEY (`id_producto`) REFERENCES `productos` (`id_producto`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_alias_tienda` FOREIGN KEY (`id_tienda`) REFERENCES `tiendas` (`id_tienda`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+--
+-- Constraints for table `producto_alias_tirilla`
+--
+ALTER TABLE `producto_alias_tirilla`
+  ADD CONSTRAINT `fk_pat_hogar` FOREIGN KEY (`id_hogar`) REFERENCES `hogares` (`id_hogar`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_pat_producto` FOREIGN KEY (`id_producto`) REFERENCES `productos` (`id_producto`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_pat_tienda` FOREIGN KEY (`id_tienda`) REFERENCES `tiendas` (`id_tienda`) ON DELETE SET NULL;
 
 --
 -- Constraints for table `tiendas`
