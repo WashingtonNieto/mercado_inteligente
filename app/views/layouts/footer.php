@@ -28,7 +28,8 @@
 
 <footer class="bg-white border-top py-3 mt-auto d-none d-lg-block">
     <div class="container text-center text-muted small">
-        <?= APP_NAME ?> &bull; Arquitectura MVC PHP 8+ &amp; PWA Multiplataforma
+        <!-- <?= APP_NAME ?> &bull; Arquitectura MVC PHP 8+ &amp; PWA Multiplataforma -->
+        <?= APP_NAME ?> &bull; Arquitectura MVC PHP 8 &bull; Washington Nieto Web
     </div>
 </footer>
 

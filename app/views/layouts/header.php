@@ -48,6 +48,9 @@
                     <li class="nav-item">
                         <a class="nav-link" href="<?= BASE_URL ?>/compra/index"><i class="bi bi-receipt-cutoff me-1"></i>Compras</a>
                     </li>                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="<?= BASE_URL ?>/reporte/index"><i class="bi bi-bar-chart-line me-1"></i>Reportes</a>
+                    </li>                    
 
                     <?php if (($_SESSION['user_rol'] ?? '') === 'admin'): ?>
                         <li class="nav-item">
