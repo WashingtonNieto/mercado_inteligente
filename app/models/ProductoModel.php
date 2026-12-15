@@ -171,4 +171,85 @@ class ProductoModel
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([':id_alias' => $idAlias, ':id_hogar' => $idHogar]);
     }
+
+
+/**
+     * Busca un producto activo del hogar por su código de barras exacto
+     */
+    public function findByBarcode(string $codigoBarras, int $idHogar): ?array
+    {
+        $sql = "SELECT p.*, c.nombre AS categoria_nombre,
+                       COALESCE(ih.stock_actual, 0) AS stock_actual,
+                       COALESCE(ih.stock_minimo, 1) AS stock_minimo,
+                       COALESCE(ih.ubicacion_casa, 'Alacena') AS ubicacion_casa
+                FROM productos p
+                INNER JOIN categorias c ON p.id_categoria = c.id_categoria
+                LEFT JOIN inventario_hogar ih ON ih.id_producto = p.id_producto AND ih.id_hogar = p.id_hogar
+                WHERE p.codigo_barras = :codigo AND p.id_hogar = :id_hogar AND p.activo = 1
+                LIMIT 1";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':codigo' => trim($codigoBarras), ':id_hogar' => $idHogar]);
+        $row = $stmt->fetch();
+        return $row ?: null;
+    }
+
+    /**
+     * Búsqueda rápida por nombre, marca o código para Modo Góndola
+     */
+    public function searchQuick(string $termino, int $idHogar): array
+    {
+        $sql = "SELECT p.id_producto, p.nombre_estandar, p.marca, p.codigo_barras,
+                       p.unidad_base, p.contenido_neto, p.ruta_imagen,
+                       COALESCE(ih.stock_actual, 0) AS stock_actual,
+                       COALESCE(ih.stock_minimo, 1) AS stock_minimo
+                FROM productos p
+                LEFT JOIN inventario_hogar ih ON ih.id_producto = p.id_producto AND ih.id_hogar = p.id_hogar
+                WHERE p.id_hogar = :id_hogar AND p.activo = 1
+                  AND (p.nombre_estandar LIKE :q1 OR p.marca LIKE :q2 OR p.codigo_barras LIKE :q3)
+                ORDER BY p.es_destacado DESC, p.nombre_estandar ASC
+                LIMIT 15";
+
+        $like = '%' . trim($termino) . '%';
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([
+            ':id_hogar' => $idHogar,
+            ':q1'       => $like,
+            ':q2'       => $like,
+            ':q3'       => $like
+        ]);
+        return $stmt->fetchAll();
+    }
+
+    /**
+     * Asocia un código de barras escaneado en góndola a un producto existente
+     */
+    public function bindBarcode(int $idProducto, int $idHogar, string $codigoBarras): bool
+    {
+        $stmt = $this->db->prepare(
+            "UPDATE productos SET codigo_barras = :codigo
+             WHERE id_producto = :id AND id_hogar = :id_hogar"
+        );
+        return $stmt->execute([
+            ':codigo'   => trim($codigoBarras),
+            ':id'       => $idProducto,
+            ':id_hogar' => $idHogar
+        ]);
+    }
+
+    /**
+     * Actualiza la foto de referencia tomada directamente desde la cámara en góndola
+     */
+    public function updatePhoto(int $idProducto, int $idHogar, string $rutaImagen): bool
+    {
+        $stmt = $this->db->prepare(
+            "UPDATE productos SET ruta_imagen = :ruta
+             WHERE id_producto = :id AND id_hogar = :id_hogar"
+        );
+        return $stmt->execute([
+            ':ruta'     => $rutaImagen,
+            ':id'       => $idProducto,
+            ':id_hogar' => $idHogar
+        ]);
+    }    
 }

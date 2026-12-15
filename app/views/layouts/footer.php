@@ -20,6 +20,10 @@
         </a>
         <a href="<?= BASE_URL ?>/compra/index" class="nav-link text-dark small">
             <i class="bi bi-receipt fs-5 d-block"></i>Compras
+        </a>      
+        
+        <a href="<?= BASE_URL ?>/gondola/index" class="nav-link text-success small fw-bold">
+            <i class="bi bi-upc-scan fs-5 d-block"></i>Góndola
         </a>        
 
     </div>

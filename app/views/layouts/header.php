@@ -50,6 +50,12 @@
                     </li>                    
                     <li class="nav-item">
                         <a class="nav-link" href="<?= BASE_URL ?>/reporte/index"><i class="bi bi-bar-chart-line me-1"></i>Reportes</a>
+                    </li>  
+                    
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold text-warning" href="<?= BASE_URL ?>/gondola/index">
+                            <i class="bi bi-upc-scan me-1"></i>Góndola
+                        </a>
                     </li>                    
 
                     <?php if (($_SESSION['user_rol'] ?? '') === 'admin'): ?>
