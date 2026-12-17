@@ -1,12 +1,12 @@
-const CACHE_NAME = 'mercado-inteligente-v1.0';
-const OFFLINE_URL = '/mercado_inteligente/public/offline.html';
+const CACHE_NAME = 'mercado-inteligente-v1.1';
+const OFFLINE_URL = '/offline.html';
 
 const STATIC_ASSETS = [
-    '/mercado_inteligente/public/manifest.json',
-    '/mercado_inteligente/public/offline.html',
-    '/mercado_inteligente/public/assets/css/app.css',
-    '/mercado_inteligente/public/assets/icons/icon-192.svg',
-    '/mercado_inteligente/public/assets/icons/icon-512.svg'
+    '/manifest.json',
+    '/offline.html',
+    '/assets/css/app.css',
+    '/assets/icons/icon-192.svg',
+    '/assets/icons/icon-512.svg'
 ];
 
 self.addEventListener('install', (event) => {

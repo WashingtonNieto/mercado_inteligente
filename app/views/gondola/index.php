@@ -197,6 +197,7 @@
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+    const BASE_URL = '<?= BASE_URL ?>';
     const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
     const btnCam = document.getElementById('btnToggleCamara');
     const readerPlaceholder = document.getElementById('readerPlaceholder');
@@ -215,19 +216,38 @@ document.addEventListener('DOMContentLoaded', () => {
     let mejorTiendaNombre = '';
     let ultimoCodigoEscaneado = '';
 
-    // 1. Encender / Apagar Cámara Escáner
+// 1. Encender / Apagar Cámara Escáner (Optimizado para EAN-13 en móvil)
     btnCam.addEventListener('click', async () => {
         if (!camaraActiva) {
             try {
+                ultimoCodigoEscaneado = '';
                 readerPlaceholder.classList.add('d-none');
-                html5QrCode = new Html5Qrcode("reader");
+                html5QrCode = new Html5Qrcode("reader", {
+                    formatsToSupport: [
+                        Html5QrcodeSupportedFormats.EAN_13,
+                        Html5QrcodeSupportedFormats.EAN_8,
+                        Html5QrcodeSupportedFormats.UPC_A,
+                        Html5QrcodeSupportedFormats.CODE_128
+                    ]
+                });
                 await html5QrCode.start(
                     { facingMode: "environment" },
-                    { fps: 10, qrbox: { width: 250, height: 130 } },
-                    (decodedText) => {
+                    {
+                        fps: 10,
+                        qrbox: { width: 280, height: 110 }
+                    },
+                    async (decodedText) => {
                         if (decodedText !== ultimoCodigoEscaneado) {
                             ultimoCodigoEscaneado = decodedText;
                             document.getElementById('inpCodigoManual').value = decodedText;
+                            await detenerCamara();
+                            Swal.fire({
+                                icon: 'info',
+                                title: 'Código detectado',
+                                text: decodedText,
+                                timer: 1200,
+                                showConfirmButton: false
+                            });
                             consultarPorCodigo(decodedText);
                         }
                     }
@@ -250,8 +270,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const detenerCamara = async () => {
         if (html5QrCode && camaraActiva) {
-            await html5QrCode.stop();
-            html5QrCode.clear();
+            try {
+                await html5QrCode.stop();
+                html5QrCode.clear();
+            } catch (e) {}
             camaraActiva = false;
             btnCam.className = 'btn btn-success btn-sm';
             btnCam.innerHTML = '<i class="bi bi-camera-fill me-1"></i> Activar Cámara';
@@ -259,28 +281,38 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // 2. Búsqueda por código de barras (escáner o manual)
+    // 2. Búsqueda por código de barras (escáner o manual) con diagnóstico de errores
     const consultarPorCodigo = async (codigo) => {
         if (!codigo) return;
-        const res = await fetch(`${BASE_URL}/gondola/buscarCodigo?codigo=${encodeURIComponent(codigo)}`);
-        const json = await res.json();
+        try {
+            const url = '<?= BASE_URL ?>/gondola/buscarCodigo?codigo=' + encodeURIComponent(codigo);
+            const res = await fetch(url);
+            const text = await res.text();
 
-        estadoInicial.classList.add('d-none');
+            if (!res.ok) {
+                throw new Error('HTTP ' + res.status + ': ' + text.slice(0, 120));
+            }
 
-        if (json.ok && json.encontrado) {
-            boxNoEncontrado.classList.add('d-none');
-            selGondolaProd.value = json.producto.id_producto;
-            renderizarFicha(json.producto, json.comparativa);
-        } else {
-            fichaResultado.classList.add('d-none');
-            boxNoEncontrado.classList.remove('d-none');
-            document.getElementById('lblCodigoNuevo').textContent = codigo;
+            const json = JSON.parse(text);
+            estadoInicial.classList.add('d-none');
+
+            if (json.ok && json.encontrado) {
+                boxNoEncontrado.classList.add('d-none');
+                selGondolaProd.value = json.producto.id_producto;
+                renderizarFicha(json.producto, json.comparativa);
+            } else {
+                fichaResultado.classList.add('d-none');
+                boxNoEncontrado.classList.remove('d-none');
+                document.getElementById('lblCodigoNuevo').textContent = codigo;
+            }
+        } catch (err) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error al consultar el código',
+                text: err.message
+            });
         }
     };
-
-    document.getElementById('btnBuscarCodigoManual').addEventListener('click', () => {
-        consultarPorCodigo(document.getElementById('inpCodigoManual').value.trim());
-    });
 
     // 3. Vincular código de barras nuevo a producto existente
     document.getElementById('btnVincularCodigo').addEventListener('click', async () => {

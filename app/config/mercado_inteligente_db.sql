@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 15, 2026 at 06:33 PM
+-- Generation Time: Dec 17, 2026 at 05:11 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -384,7 +384,7 @@ CREATE TABLE `usuarios` (
 
 INSERT INTO `usuarios` (`id_usuario`, `id_hogar`, `nombre`, `email`, `password_hash`, `rol`, `activo`, `ultimo_acceso`, `created_at`, `updated_at`) VALUES
 (1, 1, 'Administrador Hogar', 'admin@mercado.local', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin', 1, NULL, '2026-12-14 22:17:18', '2026-12-14 22:17:18'),
-(2, 2, 'Washington Nieto', 'washington79289@gmail.com', '$2y$10$yKiygRc/VLxWhfliRSrYsOcR/LhC/HSFHN5ZmidFZL0qVKXpmlLmq', 'admin', 1, '2026-12-15 10:00:30', '2026-12-14 22:17:24', '2026-12-15 15:00:30');
+(2, 2, 'Washington Nieto', 'washington79289@gmail.com', '$2y$10$yKiygRc/VLxWhfliRSrYsOcR/LhC/HSFHN5ZmidFZL0qVKXpmlLmq', 'admin', 1, '2026-12-17 10:36:19', '2026-12-14 22:17:24', '2026-12-17 15:36:19');
 
 -- --------------------------------------------------------
 
